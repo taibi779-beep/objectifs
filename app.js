@@ -216,9 +216,12 @@ $("demain-changer").addEventListener("click", () => enregistrerChoix(null));
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) afficher();
 });
-addEventListener("storage", () => {
+function relireChoix() {
   choix = lireChoix();
   afficher();
-});
+}
+addEventListener("storage", relireChoix);
+// Retour depuis l'écran « Demain » avec le bouton du navigateur.
+addEventListener("pageshow", relireChoix);
 
 demarrer();

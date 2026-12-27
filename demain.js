@@ -197,11 +197,25 @@
     aller('ingredients');
   }
 
+  function tete(p) {
+    return [
+      el('div', { class: 'd-tete' }, imagePlat(p), el('h2', {}, p.nom)),
+      el('div', { class: 'd-choix' },
+        el('a', { class: 'd-secondaire', href: 'index.html#propositions' }, 'Voir les autres plats'),
+        el('button', { type: 'button', class: 'd-secondaire', onclick: annuler }, 'Annuler ce choix')),
+    ];
+  }
+
+  function annuler() {
+    try { localStorage.removeItem(CLE_PLAT); } catch { /* rien n'était enregistré */ }
+    location.href = 'index.html';
+  }
+
   function ecranIngredients() {
     const p = plat();
     const changer = (n) => () => { etat.personnes += n; enregistrer(); afficher(n > 0 ? 'plus' : 'moins'); };
     return [
-      el('div', { class: 'd-tete' }, imagePlat(p), el('h2', {}, p.nom)),
+      ...tete(p),
       el('p', { class: 'd-aide' }, [temps(p), p.note].filter(Boolean).join('. ')),
       el('div', { class: 'd-personnes', role: 'group', 'aria-label': 'Nombre de personnes' },
         el('button', { type: 'button', id: 'moins', 'aria-label': 'Une personne de moins', disabled: etat.personnes <= 1, onclick: changer(-1) }, '−'),
@@ -221,7 +235,7 @@
     const rayons = courses(p);
     const veille = p.la_veille ?? [];
     return [
-      el('div', { class: 'd-tete' }, imagePlat(p), el('h2', {}, p.nom)),
+      ...tete(p),
       el('p', { class: 'd-aide' }, `Pour ${etat.personnes} personne${etat.personnes > 1 ? 's' : ''}`),
       el('section', {},
         el('h3', {}, 'À acheter'),
@@ -319,6 +333,8 @@
       if (change || (choix && JSON.stringify(lireMaison()) !== JSON.stringify(etat.maison))) restaurer();
       afficher();
     });
+    // Retour du navigateur : la page gardée en mémoire peut montrer un plat annulé.
+    addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
     afficher();
   }
 

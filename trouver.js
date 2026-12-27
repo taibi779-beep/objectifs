@@ -208,6 +208,8 @@ function demarrerTrouver() {
   afficherViandes();
   afficherIngredients();
   $("trouver").hidden = false;
+  // Lien « Voir les autres plats » de l'écran « Demain ».
+  if (location.hash === "#propositions") $(viande ? "propositions" : "trouver").scrollIntoView();
   $("voir-plats").addEventListener("click", () => {
     $("propositions-titre").focus({ preventScroll: true });
     $("propositions").scrollIntoView();

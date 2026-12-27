@@ -10,13 +10,19 @@
 
 .demain .contenu { max-width: 40rem; }
 .demain .entete { padding: 8px 0 0; }
-.demain-accueil { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 20px/1.2 var(--titre); text-decoration: none; }
+.demain-accueil { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; margin-bottom: 14px; border-radius: 22px; background: var(--fond); color: inherit; font-weight: 600; text-decoration: none; }
 .demain main.contenu { padding-block: 24px calc(7rem + env(safe-area-inset-bottom)); }
 .demain h2 { margin: 0 0 12px; }
 .demain .d-tete h2 { flex: 1; margin: 0; }
 .demain h3 { margin: 32px 0 10px; font-size: 24px; }
 .demain h4 { margin: 18px 0 6px; font-size: 16px; font-weight: 600; }
 .demain .d-tete { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.demain .d-choix { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.demain .d-secondaire {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--discret); border-radius: 22px; background: none;
+  color: inherit; font: inherit; text-decoration: none; cursor: pointer;
+}
 .demain .d-tete .vignette { width: 84px; }
 
 .demain #etapes { display: flex; margin: 16px -8px 0; }
