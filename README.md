@@ -8,6 +8,7 @@ Une app web en français, pensée pour le téléphone, pour préparer la nourrit
 - Chercher un plat par son nom ou sa catégorie.
 - Choisir le plat de demain et le retrouver en haut de l'accueil.
 - Rappeler ce qu'il faut préparer la veille, quand le plat l'indique.
+- Cocher ce qu'on a déjà, puis obtenir la liste de courses par rayon pour le nombre de personnes voulu (écran « Demain »).
 
 ## Lancer l'app
 
@@ -26,6 +27,7 @@ Puis ouvrir <http://localhost:8000>. Ouvrir `index.html` par un double-clic ne s
 | `index.html` | Page d'accueil |
 | `styles.css` | Styles |
 | `app.js` | Affichage des plats et choix du lendemain |
+| `demain.html`, `demain.css`, `demain.js` | Écran « Demain » : ingrédients, courses et préparation de la veille |
 | `plats.json` | Liste des plats et des ingrédients |
 
 ## Format de `plats.json`
@@ -59,6 +61,6 @@ Les quantités sont données pour `portions_base` personnes.
 
 ## Données
 
-Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Rien n'est envoyé à un serveur. Seule la police est chargée depuis Google Fonts.
+Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Les cases cochées et le nombre de personnes sont sous la clé `makla.demain.details`. Rien n'est envoyé à un serveur. Seule la police est chargée depuis Google Fonts.
 
 Ce dépôt est public : ne rien y mettre de personnel.

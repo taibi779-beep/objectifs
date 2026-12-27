@@ -40,7 +40,8 @@ h1:focus { outline: none; }
 .entete h1 { font-size: clamp(34px, 9vw, 52px); margin: 4px 0 10px; }
 .entete h2 { font-size: 18px; margin-top: 16px; }
 .entete ul { padding-left: 20px; margin-top: 6px; }
-.entete .bouton { margin-top: 18px; }
+.entete .bouton { margin: 18px 8px 0 0; }
+.entete .bouton + .bouton { margin-top: 10px; }
 .tajine { display: block; width: min(100%, 290px); margin: 0 auto; }
 
 @media (min-width: 640px) {
@@ -59,6 +60,7 @@ h1:focus { outline: none; }
   font-weight: 500;
   cursor: pointer;
 }
+a.bouton { display: inline-flex; align-items: center; text-decoration: none; }
 .bouton.clair { background: #fff; color: #a82817; }
 .bouton[aria-pressed="true"] { background: var(--safran); color: #2a1512; }
 

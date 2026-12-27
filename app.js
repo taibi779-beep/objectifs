@@ -103,6 +103,7 @@ function afficherDemain() {
     : "Choisis un de tes plats favoris ci-dessous.";
   $("demain-veille").hidden = taches.length === 0;
   $("demain-taches").replaceChildren(...taches.map((t) => element("li", t)));
+  $("demain-courses").hidden = !plat;
   $("demain-changer").hidden = !plat;
 }
 

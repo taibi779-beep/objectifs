@@ -1,0 +1,75 @@
+/* Écran « Demain ». Tout est limité à body.demain pour ne pas toucher aux autres pages. */
+.demain {
+  --d-accent: var(--lien);
+  --d-accent-doux: light-dark(#fdeeea, #3a211c);
+  -webkit-tap-highlight-color: transparent;
+}
+.demain input { font: inherit; color: inherit; }
+.demain .d-plat, .demain .d-filtre, .demain #etapes button, .demain .d-personnes button { font: inherit; color: inherit; cursor: pointer; }
+.demain button { touch-action: manipulation; }
+.demain main :focus-visible { outline-color: var(--d-accent); }
+
+.demain .contenu { max-width: 40rem; }
+.demain .entete { padding: 8px 0 0; }
+.demain-accueil { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 20px; font-weight: 600; text-decoration: none; }
+.demain main.contenu { padding-block: 24px calc(7rem + env(safe-area-inset-bottom)); }
+.demain h2 { margin: 0 0 12px; }
+.demain h3 { margin: 28px 0 8px; font-size: 20px; }
+.demain h4 { margin: 16px 0 6px; font-size: 16px; font-weight: 500; color: var(--discret); }
+
+.demain #etapes { display: flex; margin: 16px -8px 0; }
+.demain #etapes button {
+  flex: 1 1 auto; min-height: 44px; padding: 4px 6px; white-space: nowrap;
+  border: 0; border-bottom: 4px solid transparent; background: none; color: #fff;
+}
+.demain #etapes button[aria-current] { border-color: var(--safran); font-weight: 600; }
+.demain #etapes button:disabled { opacity: .7; cursor: default; }
+
+.demain .d-aide { margin: .5rem 0; color: var(--discret); }
+.demain .d-bandeau { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: .5rem; background: var(--d-accent-doux); }
+
+.demain .d-recherche {
+  width: 100%; min-height: 3rem; padding: 0 .875rem;
+  border: 1px solid var(--discret); border-radius: .5rem; background: var(--fond);
+}
+.demain .d-filtres { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
+.demain .d-filtre {
+  min-height: 2.75rem; padding: 0 .875rem;
+  border: 1px solid var(--trait); border-radius: 1.375rem; background: var(--fond);
+}
+.demain .d-filtre[aria-pressed="true"] { border-color: var(--rouge); background: var(--rouge); color: #fff; }
+
+.demain .d-plats, .demain .d-liste {
+  margin: 0; padding: 0; list-style: none; overflow: hidden;
+  border: 1px solid var(--trait); border-radius: .625rem; background: var(--fond);
+}
+.demain .d-plats:empty { display: none; }
+.demain .d-plats > li + li, .demain .d-liste > * + * { border-top: 1px solid var(--trait); }
+.demain .d-plat, .demain .d-ligne {
+  display: flex; align-items: center; gap: .75rem;
+  width: 100%; min-height: 3rem; padding: .5rem .875rem; text-align: left;
+}
+.demain .d-plat { border: 0; background: none; }
+.demain .d-plat:focus-visible, .demain .d-ligne input:focus-visible { outline-offset: -3px; }
+.demain .d-plat[aria-pressed="true"] { background: var(--d-accent-doux); font-weight: 600; }
+.demain .d-nom { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.demain .d-detail { color: var(--discret); font-variant-numeric: tabular-nums; }
+.demain .d-ligne { cursor: pointer; }
+.demain .d-ligne input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--d-accent); }
+.demain .d-remplacant { padding-left: 2.25rem; color: var(--discret); }
+.demain .d-achat:has(input:checked) .d-nom { text-decoration: line-through; color: var(--discret); }
+.demain .d-ou { margin: -.375rem .875rem .625rem 3rem; color: var(--discret); font-size: .9375rem; }
+
+.demain .d-personnes { display: flex; align-items: center; gap: .75rem; margin: 1rem 0; }
+.demain .d-personnes span { min-width: 7rem; text-align: center; font-weight: 600; }
+.demain .d-personnes button {
+  width: 2.75rem; height: 2.75rem; border: 1px solid var(--discret); border-radius: .5rem;
+  background: var(--fond); font-size: 1.375rem; line-height: 1;
+}
+.demain .d-personnes button:disabled { opacity: .4; cursor: default; }
+
+.demain-actions {
+  position: fixed; inset: auto 0 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--trait); background: var(--fond);
+}
+.demain .d-principal { display: block; width: 100%; max-width: 37.5rem; min-height: 48px; margin: 0 auto; }
