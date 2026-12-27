@@ -72,17 +72,25 @@ function nomIngredient(id) {
   return donnees.ingredients[id]?.nom ?? id;
 }
 
+function imageDe(id) {
+  return imageIngredient(id, donnees.ingredients[id]?.rayon);
+}
+
 function nomCategorie(id) {
   return CATEGORIES[id] ?? id;
 }
 
 // Les temps sont facultatifs dans plats.json.
-function formatInfos(plat) {
-  const infos = [nomCategorie(plat.categorie)];
+function formatTemps(plat) {
   const minutes = (plat.temps_preparation_min ?? 0) + (plat.temps_cuisson_min ?? 0);
-  if (minutes) infos.push(`${minutes} min`);
-  if (plat.a_tester) infos.push("à tester");
-  return infos.join(", ");
+  if (minutes < 60) return minutes ? `${minutes} min` : "";
+  const reste = minutes % 60;
+  return `${Math.floor(minutes / 60)} h${reste ? ` ${String(reste).padStart(2, "0")}` : ""}`;
+}
+
+function formatInfos(plat) {
+  return [nomCategorie(plat.categorie), formatTemps(plat), plat.a_tester && "à tester"]
+    .filter(Boolean).join(", ");
 }
 
 // Minuscules et sans accents, pour que « puree » trouve « purée ».
@@ -99,8 +107,9 @@ function afficherDemain() {
   $("demain-date").textContent = plat ? `Demain, ${jour}, tu manges` : `Demain, ${jour}`;
   $("demain-titre").textContent = plat ? plat.nom : "On mange quoi demain ?";
   $("demain-detail").textContent = plat
-    ? formatInfos(plat)
+    ? formatTemps(plat)
     : "Dis-moi ce que tu as, je te propose des plats.";
+  $("demain-image").replaceChildren(plat ? imagePlat(plat) : creerImage("🥘"));
   $("demain-veille").hidden = taches.length === 0;
   $("demain-taches").replaceChildren(...taches.map((t) => element("li", t)));
   $("demain-courses").hidden = !plat;
@@ -111,6 +120,7 @@ function boutonChoisir(plat) {
   const bouton = element("button", undefined, "bouton");
   bouton.type = "button";
   bouton.dataset.platId = plat.id;
+  bouton.dataset.nom = plat.nom;
   bouton.addEventListener("click", () => {
     enregistrerChoix(plat);
     $("demain-titre").focus({ preventScroll: true });
@@ -120,31 +130,34 @@ function boutonChoisir(plat) {
 }
 
 function creerPlat(plat) {
-  const li = element("li");
-  li.append(element("h3", plat.nom), element("p", formatInfos(plat), "infos"));
+  const titre = element("span");
+  titre.append(element("span", plat.nom, "nom"), element("span", formatInfos(plat), "infos"));
+  const resume = element("summary");
+  resume.append(imagePlat(plat), titre);
 
-  if (plat.note) li.append(element("p", plat.note, "infos"));
-
-  const lignes = [plat.viande, ...plat.indispensables].filter(Boolean);
-  const details = element("details");
   const liste = element("ul", undefined, "ingredients");
-  for (const ligne of lignes) {
-    const item = element("li");
+  for (const ligne of [plat.viande, ...plat.indispensables].filter(Boolean)) {
     const nom = element("span", nomIngredient(ligne.id));
     for (const autre of ligne.ou ?? []) {
       nom.append(element("small", `ou ${nomIngredient(autre.id)}, ${formatQuantite(autre)}`));
     }
-    item.append(nom, element("span", formatQuantite(ligne)));
+    const item = element("li");
+    item.append(imageDe(ligne.id), nom, element("span", formatQuantite(ligne)));
     liste.append(item);
   }
-  details.append(element("summary", `Voir les ingrédients (${lignes.length})`), liste);
-  if (plat.optionnels.length) {
-    const noms = plat.optionnels.map(nomIngredient).join(", ");
-    details.append(element("p", `En option : ${noms}`, "options"));
-  }
-  li.append(details);
 
-  li.append(boutonChoisir(plat));
+  const detail = element("div", undefined, "detail");
+  if (plat.note) detail.append(element("p", plat.note, "infos"));
+  detail.append(liste);
+  if (plat.optionnels.length) {
+    detail.append(element("p", `En option : ${plat.optionnels.map(nomIngredient).join(", ")}`, "infos"));
+  }
+  detail.append(boutonChoisir(plat));
+
+  const details = element("details");
+  details.append(resume, detail);
+  const li = element("li");
+  li.append(details);
   return li;
 }
 
@@ -154,7 +167,8 @@ function afficher() {
   for (const bouton of document.querySelectorAll("[data-plat-id]")) {
     const actif = bouton.dataset.platId === choisi;
     bouton.setAttribute("aria-pressed", actif);
-    bouton.textContent = actif ? "Prévu pour demain" : "Choisir pour demain";
+    bouton.textContent = actif ? "C'est prévu" : "Choisir";
+    bouton.setAttribute("aria-label", `${bouton.textContent} : ${bouton.dataset.nom}`);
   }
 }
 

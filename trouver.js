@@ -1,7 +1,7 @@
 "use strict";
 
 // « Qu'est-ce que tu as ? » : une viande, les ingrédients à la maison, les plats réalisables.
-// Chargé avant app.js, dont ce fichier utilise les fonctions et les données.
+// Chargé après images.js et avant app.js, dont ce fichier utilise les fonctions et les données.
 
 const CLE_MAISON = "makla.maison"; // liste d'ids, lue aussi par demain.js
 const CLE_VIANDE = "makla.viande";
@@ -97,14 +97,16 @@ function choisirViande(groupe) {
 
 // ---------- Affichage ----------
 
-function pastille(type, nom, texte, coche, surChangement) {
+function pastille(type, nom, texte, image, coche, surChangement) {
   const label = element("label", undefined, "pastille");
   const champ = element("input");
   champ.type = type;
   champ.name = nom;
   champ.checked = coche;
   champ.addEventListener("change", () => surChangement(champ.checked));
-  label.append(champ, element("span", texte));
+  const contenu = element("span");
+  contenu.append(image, texte);
+  label.append(champ, contenu);
   return label;
 }
 
@@ -115,7 +117,7 @@ function groupePastilles(titre, pastilles) {
 }
 
 function pastilleIngredient(id) {
-  return pastille("checkbox", "maison", nomIngredient(id), maison.includes(id), (coche) => {
+  return pastille("checkbox", "maison", nomIngredient(id), imageDe(id), maison.includes(id), (coche) => {
     maison = maison.filter((i) => i !== id);
     if (coche) maison.push(id);
     enregistrerMaison();
@@ -127,7 +129,7 @@ function afficherViandes() {
   const groupes = Object.keys(GROUPES).filter((g) => platsDuGroupe(g).length);
   if (!groupes.includes(viande)) viande = null;
   $("viandes").replaceChildren(groupePastilles("Ta viande ou ton poisson", groupes.map((g) => (
-    pastille("radio", "viande", GROUPES[g], g === viande, () => {
+    pastille("radio", "viande", GROUPES[g], creerImage(IMAGES_VIANDES[g]), g === viande, () => {
       choisirViande(g);
       afficherIngredients();
     })
@@ -172,10 +174,11 @@ function ingredientsCoches() {
 
 function creerProposition({ plat, manque }) {
   const li = element("li");
-  li.append(element("h4", plat.nom), element("p", formatInfos(plat), "infos"));
+  const infos = [formatTemps(plat), plat.a_tester && "à tester"].filter(Boolean).join(", ");
+  li.append(imagePlat(plat), element("h4", plat.nom), element("p", infos, "infos"));
   if (manque.length) {
     const noms = manque.map((l) => possibilites(l).map((c) => nomIngredient(c.id)).join(" ou "));
-    li.append(element("p", `Il manque : ${noms.join(", ")}`, "manque"));
+    li.append(element("p", `Il manque : ${noms.join(", ")}`));
   }
   li.append(boutonChoisir(plat));
   return li;

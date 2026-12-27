@@ -28,6 +28,7 @@ Puis ouvrir <http://localhost:8000>. Ouvrir `index.html` par un double-clic ne s
 | `index.html` | Page d'accueil |
 | `styles.css` | Styles |
 | `app.js` | Affichage des plats et choix du lendemain |
+| `images.js`, `images/` | Images des plats et des ingrédients |
 | `trouver.js` | Accueil : plats réalisables avec ce qu'on a |
 | `demain.html`, `demain.css`, `demain.js` | Écran « Demain » : ingrédients, courses et préparation de la veille |
 | `plats.json` | Liste des plats et des ingrédients |
@@ -63,6 +64,10 @@ Les quantités sont données pour `portions_base` personnes.
 
 ## Données
 
-Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Les cases cochées et le nombre de personnes sont sous la clé `makla.demain.details`. L'écran « Demain » précoche les ingrédients listés sous `makla.maison` (par exemple `["blanc_poulet","riz"]`). Rien n'est envoyé à un serveur. Seule la police est chargée depuis Google Fonts.
+Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Les cases cochées et le nombre de personnes sont sous la clé `makla.demain.details`. L'écran « Demain » précoche les ingrédients listés sous `makla.maison` (par exemple `["blanc_poulet","riz"]`). Rien n'est envoyé à un serveur. Seules les polices sont chargées depuis Google Fonts.
+
+## Images
+
+Les images viennent de Fluent Emoji (Microsoft, licence MIT), voir `images/LICENCE.md`. `images.js` associe chaque plat et chaque ingrédient à son image. Sans association, l'image de la catégorie ou du rayon est utilisée.
 
 Ce dépôt est public : ne rien y mettre de personnel.

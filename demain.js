@@ -83,6 +83,7 @@
   // ---------- Règles de plats.json ----------
 
   const plat = () => donnees.plats.find((p) => p.id === etat.platId);
+  const image = (id) => imageIngredient(id, donnees.ingredients[id]?.rayon);
   const nom = (id) => donnees.ingredients[id]?.nom ?? id;
   const lignes = (p) => [p.viande, ...p.indispensables].filter(Boolean);
   const choixPossibles = (ligne) => [ligne, ...(ligne.ou ?? [])];
@@ -140,9 +141,10 @@
     enregistrer();
   }
 
-  function caseACocher(liste, valeur, libelle, detail, classe = '') {
+  function caseACocher(liste, valeur, libelle, detail, classe = '', image = null) {
     return el('label', { class: `d-ligne ${classe}` },
       el('input', { type: 'checkbox', checked: etat[liste].includes(valeur), onchange: () => { basculer(liste, valeur); majActions(); } }),
+      image,
       el('span', { class: 'd-nom' }, libelle),
       detail && el('span', { class: 'd-detail' }, detail));
   }
@@ -165,6 +167,7 @@
         && sansAccents(p.nom).includes(sansAccents(recherche.trim())));
       liste.replaceChildren(...trouves.map((p) => el('li', {},
         el('button', { type: 'button', class: 'd-plat', 'aria-pressed': String(p.id === etat.platId), onclick: () => choisir(p.id) },
+          imagePlat(p),
           el('span', { class: 'd-nom' }, p.nom),
           el('span', { class: 'd-detail' }, p.id === etat.platId ? 'Choisi' : p.a_tester ? 'À tester' : '')))));
       vide.textContent = trouves.length ? '' : 'Aucun plat ne correspond. Essaie un autre mot ou une autre catégorie.';
@@ -175,7 +178,7 @@
     };
     remplir();
     return [
-      el('h2', {}, 'Quel plat veux-tu préparer\u00a0?'),
+      el('h2', {}, 'Quel plat veux‑tu préparer\u00a0?'),
       el('input', {
         type: 'search', class: 'd-recherche', placeholder: 'Chercher un plat', 'aria-label': 'Chercher un plat',
         value: recherche, oninput: (e) => { recherche = e.target.value; remplir(); },
@@ -198,7 +201,7 @@
     const p = plat();
     const changer = (n) => () => { etat.personnes += n; enregistrer(); afficher(n > 0 ? 'plus' : 'moins'); };
     return [
-      el('h2', {}, p.nom),
+      el('div', { class: 'd-tete' }, imagePlat(p), el('h2', {}, p.nom)),
       el('p', { class: 'd-aide' }, [temps(p), p.note].filter(Boolean).join('. ')),
       el('div', { class: 'd-personnes', role: 'group', 'aria-label': 'Nombre de personnes' },
         el('button', { type: 'button', id: 'moins', 'aria-label': 'Une personne de moins', disabled: etat.personnes <= 1, onclick: changer(-1) }, '−'),
@@ -206,10 +209,10 @@
         el('button', { type: 'button', id: 'plus', 'aria-label': 'Une personne de plus', disabled: etat.personnes >= MAX_PERSONNES, onclick: changer(1) }, '+')),
       el('h3', {}, 'Coche ce que tu as déjà'),
       el('div', { class: 'd-liste' }, ...lignes(p).map((l) => el('div', { class: 'd-groupe' },
-        ...choixPossibles(l).map((c, i) => caseACocher('deja', cleDeja(l, c), i ? `ou ${nom(c.id)}` : nom(c.id), quantite(c), i ? 'd-remplacant' : ''))))),
+        ...choixPossibles(l).map((c, i) => caseACocher('deja', cleDeja(l, c), i ? `ou ${nom(c.id)}` : nom(c.id), quantite(c), i ? 'd-remplacant' : '', image(c.id)))))),
       el('p', { class: 'd-aide' }, `Supposés déjà chez toi : ${donnees.placard_de_base.map((id) => nom(id).toLowerCase()).join(', ')}.`),
       p.optionnels.length > 0 && el('h3', {}, 'Facultatif : coche ce que tu veux acheter'),
-      p.optionnels.length > 0 && el('div', { class: 'd-liste' }, ...p.optionnels.map((id) => caseACocher('extras', id, nom(id), etat.maison.includes(id) ? 'à la maison' : ''))),
+      p.optionnels.length > 0 && el('div', { class: 'd-liste' }, ...p.optionnels.map((id) => caseACocher('extras', id, nom(id), etat.maison.includes(id) ? 'à la maison' : '', '', image(id)))),
     ];
   }
 
@@ -218,14 +221,14 @@
     const rayons = courses(p);
     const veille = p.la_veille ?? [];
     return [
-      el('h2', {}, p.nom),
+      el('div', { class: 'd-tete' }, imagePlat(p), el('h2', {}, p.nom)),
       el('p', { class: 'd-aide' }, `Pour ${etat.personnes} personne${etat.personnes > 1 ? 's' : ''}`),
       el('section', {},
         el('h3', {}, 'À acheter'),
         rayons.length === 0 && el('p', {}, 'Rien à acheter, tu as tout.'),
         ...rayons.map((r) => el('div', { class: 'd-rayon' }, el('h4', {}, r.nom),
           el('div', { class: 'd-liste' }, ...r.articles.map((a) => el('div', { class: 'd-groupe' },
-            caseACocher('pris', a.id, nom(a.id), a.quantite, 'd-achat'),
+            caseACocher('pris', a.id, nom(a.id), a.quantite, 'd-achat', image(a.id)),
             a.remplacants.length > 0 && el('p', { class: 'd-ou' }, `ou ${a.remplacants.join(', ou ')}`))))))),
       el('section', {},
         el('h3', {}, 'À préparer la veille'),

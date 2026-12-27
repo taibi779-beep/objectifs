@@ -1,12 +1,14 @@
 :root {
   color-scheme: light dark;
-  --fond: light-dark(#ffffff, #1d1311);
-  --texte: light-dark(#2a1512, #fbeeea);
-  --discret: light-dark(#6d5450, #cbb0aa);
-  --trait: light-dark(#ecdcd8, #47302b);
-  --rouge: light-dark(#c8321f, #a82817);
-  --lien: light-dark(#b32817, #ff9c8a);
-  --safran: #ffc233;
+  --fond: light-dark(#ffffff, #1c131b);
+  --doux: light-dark(#fbe4dc, #35232f);
+  --plus-doux: light-dark(#fdf3ef, #281b25);
+  --texte: light-dark(#3b1c37, #f8e9ee);
+  --discret: light-dark(#75596f, #c6aabd);
+  --trait: light-dark(#f0dfda, #45303f);
+  --accent: light-dark(#5d2a55, #f3c3b4);
+  --sur-accent: light-dark(#ffffff, #2d1429);
+  --titre: Marcellus, Georgia, serif;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -17,124 +19,170 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font: 16px/1.5 Fredoka, system-ui, sans-serif;
+  font: 16px/1.5 Figtree, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .contenu {
-  max-width: 1000px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-h1, h2, h3, p, ul { margin: 0; }
-h1, h2, h3 { font-weight: 600; line-height: 1.1; overflow-wrap: break-word; }
-h2 { font-size: 26px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
+h2 { font-size: 30px; }
 
-:focus-visible { outline: 3px solid var(--safran); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1:focus { outline: none; }
 
-/* En-tête : le repas de demain */
-.entete { background: var(--rouge); color: #fff; padding: 16px 0 28px; }
-.marque { font-size: 20px; font-weight: 600; }
-.entete-grille { display: grid; gap: 20px; align-items: center; margin-top: 20px; }
-.entete h1 { font-size: clamp(34px, 9vw, 52px); margin: 4px 0 10px; }
-.entete h2 { font-size: 18px; margin-top: 16px; }
-.entete ul { padding-left: 20px; margin-top: 6px; }
-.entete .bouton { margin: 18px 8px 0 0; }
-.entete .bouton + .bouton { margin-top: 10px; }
-.tajine { display: block; width: 180px; margin: 0 auto; }
-
-@media (min-width: 640px) {
-  .entete-grille { grid-template-columns: 1.2fr 1fr; }
-  .tajine { width: 100%; }
-}
-
 .bouton {
-  min-height: 44px;
-  padding: 8px 18px;
+  min-height: 46px;
+  padding: 8px 22px;
   border: 0;
-  border-radius: 22px;
-  background: var(--rouge);
-  color: #fff;
+  border-radius: 23px;
+  background: var(--accent);
+  color: var(--sur-accent);
   font: inherit;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 a.bouton { display: inline-flex; align-items: center; text-decoration: none; }
-.bouton.clair { background: #fff; color: #a82817; }
-.bouton[aria-pressed="true"] { background: var(--safran); color: #2a1512; }
+.bouton[aria-pressed="true"] { background: var(--doux); color: var(--texte); }
 
-/* Trouver un plat avec ce qu'on a */
-#trouver { margin-bottom: 44px; }
-.pastilles { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 18px 0 0; padding: 0; }
-.pastilles legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
+.lien {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Image d'un plat : une grande, et une petite en complément */
+.vignette { position: relative; display: block; flex: none; width: 56px; aspect-ratio: 1; }
+.vignette img { width: 84%; }
+.vignette img + img { position: absolute; right: 0; bottom: 0; width: 46%; }
+
+/* En-tête : le repas de demain */
+.entete { background: var(--doux); padding: 18px 0 36px; }
+.marque { font: 20px/1.2 var(--titre); }
+.entete-grille { display: grid; justify-items: center; text-align: center; margin-top: 14px; }
+.entete h1 { font-size: clamp(36px, 10vw, 52px); margin: 6px 0 10px; }
+.entete h2 { font-size: 20px; margin-top: 18px; }
+.entete ul { list-style: none; padding: 0; margin-top: 4px; }
+.entete .bouton { margin-top: 20px; }
+.demain-boutons { display: grid; justify-items: center; }
+.illustration { width: min(56vw, 230px); margin-bottom: 14px; }
+.illustration .vignette { width: 100%; }
+
+/* Avec ce que j'ai */
+main.contenu { padding-block: 36px 56px; }
+#trouver { margin-bottom: 56px; }
+#trouver h3 { font-size: 25px; }
+.pastilles { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 22px 0 0; padding: 0; }
+.pastilles legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
 .pastille { position: relative; }
 .pastille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.pastille span {
+.pastille > span {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 6px 15px;
-  border: 1px solid var(--discret);
-  border-radius: 22px;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 16px 6px 10px;
+  border-radius: 23px;
+  background: var(--plus-doux);
 }
-.pastille input:checked + span { background: var(--safran); border-color: var(--safran); color: #2a1512; }
-.pastille input:checked + span::before { content: "✓"; margin-right: 7px; }
-.pastille input:focus-visible + span { outline: 3px solid var(--lien); outline-offset: 2px; }
+.pastille img { width: 28px; }
+.pastille input:checked + span { background: var(--accent); color: var(--sur-accent); }
+.pastille input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.maison-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin-top: 30px; }
-#trouver h3 { font-size: 21px; }
-.lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--lien); font: inherit; text-decoration: underline; cursor: pointer; }
-.barre { position: sticky; bottom: 0; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); margin-top: 12px; background: var(--fond); }
-.barre .bouton { width: 100%; }
-#propositions { padding-top: 18px; }
-#propositions-titre:focus { outline: none; }
-#presque-bloc { margin-top: 30px; }
-.manque { margin-bottom: 10px; }
-.plats h4 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.2; }
-.plats h4 ~ .bouton { margin-top: 6px; }
+#viandes .pastilles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+#viandes .pastille > span { flex-direction: column; justify-content: center; height: 100%; padding: 16px 6px 12px; border-radius: 22px; text-align: center; line-height: 1.2; }
+#viandes .pastille img { width: 60px; }
 
-/* Liste des plats */
-main.contenu { padding-block: 28px 48px; }
+.maison-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; margin-top: 40px; }
 .infos, #plats-message { color: var(--discret); }
-#plats-message { margin-top: 14px; }
+.barre {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 16px;
+  padding: 14px 0 max(14px, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--fond) 14px);
+}
+.barre .bouton { width: 100%; min-height: 52px; border-radius: 26px; }
+#propositions { padding-top: 24px; }
+#propositions-titre:focus { outline: none; }
+#presque-bloc { margin-top: 40px; }
 
+/* Cartes des plats proposés */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+.cartes > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px 14px;
+  border-radius: 24px;
+  background: var(--plus-doux);
+  text-align: center;
+}
+.cartes .vignette { width: 96px; margin-bottom: 8px; }
+.cartes h4 { font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
+.cartes p { font-size: 14px; line-height: 1.35; }
+.cartes .bouton { width: 100%; margin-top: auto; padding-inline: 8px; }
+.cartes p:last-of-type { margin-bottom: 10px; }
+
+/* Tous les plats */
+#plats-message { margin-top: 14px; }
 .filtres { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 16px; }
 .filtres input, .filtres select {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   margin-top: 4px;
-  padding: 8px 12px;
-  border: 1px solid var(--discret);
-  border-radius: 10px;
-  background: var(--fond);
+  padding: 8px 14px;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  background: var(--plus-doux);
   color: var(--texte);
   font: inherit;
 }
-.filtres :focus-visible { outline-color: var(--lien); }
 
-.plats {
-  list-style: none;
-  padding: 0;
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  column-gap: 32px;
+.plats { list-style: none; padding: 0; margin-top: 8px; }
+.plats > li { border-bottom: 1px solid var(--trait); }
+.plats summary { display: flex; align-items: center; gap: 14px; padding: 12px 0; list-style: none; cursor: pointer; }
+.plats summary::-webkit-details-marker { display: none; }
+.plats summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 4px auto;
+  border: solid var(--discret);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-.plats > li { padding: 18px 0; border-bottom: 1px solid var(--trait); }
-.plats h3 { font-size: 21px; }
-.infos { margin: 4px 0; }
-
-summary {
-  min-height: 44px;
-  padding: 10px 0;
-  color: var(--lien);
-  font-weight: 500;
-  cursor: pointer;
-}
-.ingredients { list-style: none; padding: 0; margin-bottom: 10px; }
-.ingredients li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.plats details[open] summary::after { margin-bottom: -4px; transform: rotate(225deg); }
+.plats .nom { display: block; font-weight: 600; line-height: 1.3; }
+.plats .infos { font-size: 15px; }
+.detail { padding: 0 0 22px; }
+.detail .bouton { margin-top: 16px; }
+.ingredients { list-style: none; padding: 0; margin: 8px 0; }
+.ingredients li { display: flex; align-items: center; gap: 12px; padding: 5px 0; }
+.ingredients img { flex: none; width: 30px; }
+.ingredients span { flex: 1; }
 .ingredients span:last-child { flex: none; }
 .ingredients small { display: block; font-size: 14px; color: var(--discret); }
-.options { margin-bottom: 14px; }
