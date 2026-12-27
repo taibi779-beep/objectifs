@@ -61,6 +61,6 @@ Les quantités sont données pour `portions_base` personnes.
 
 ## Données
 
-Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Les cases cochées et le nombre de personnes sont sous la clé `makla.demain.details`. Rien n'est envoyé à un serveur. Seule la police est chargée depuis Google Fonts.
+Le choix du lendemain reste dans le navigateur (`localStorage`, clé `makla.demain`, par exemple `{"platId":"poulet_riz","date":"2026-01-31"}`). Les cases cochées et le nombre de personnes sont sous la clé `makla.demain.details`. L'écran « Demain » précoche les ingrédients listés sous `makla.maison` (par exemple `["blanc_poulet","riz"]`). Rien n'est envoyé à un serveur. Seule la police est chargée depuis Google Fonts.
 
 Ce dépôt est public : ne rien y mettre de personnel.

@@ -4,6 +4,7 @@
 (() => {
   const CLE_PLAT = 'makla.demain'; // partagée avec l'accueil : { platId, date }
   const CLE_DETAILS = 'makla.demain.details'; // propre à cet écran
+  const CLE_MAISON = 'makla.maison'; // écrite par l'accueil : ids des ingrédients présents
   const ETAPES = [['plat', 'Plat'], ['ingredients', 'Ingrédients'], ['courses', 'Courses et veille']];
   const CATEGORIES = {
     poulet: 'Poulet', kefta: 'Kefta', kefta_turque: 'Kefta turque',
@@ -33,7 +34,19 @@
   // deja : ingrédients cochés ; extras : optionnels à acheter ; pris : articles déjà dans le panier
   // faits : préparations de la veille terminées
   function neuf(platId, date, personnes = 2) {
-    return { platId, date, personnes, deja: [], extras: [], pris: [], faits: [] };
+    return { platId, date, personnes, deja: [], extras: [], pris: [], faits: [], maison: [] };
+  }
+
+  function lireMaison() {
+    const ids = lire(CLE_MAISON);
+    return Array.isArray(ids) ? ids : [];
+  }
+
+  // Part des ingrédients présents à la maison, remplaçants compris.
+  function precocher() {
+    etat.maison = lireMaison();
+    etat.deja = lignes(plat()).flatMap((l) => choixPossibles(l)
+      .filter((c) => etat.maison.includes(c.id)).map((c) => cleDeja(l, c)));
   }
 
   function lire(cle) {
@@ -61,7 +74,10 @@
       for (const cle of ['deja', 'extras', 'pris', 'faits']) {
         if (Array.isArray(details[cle])) etat[cle] = details[cle];
       }
+      etat.maison = Array.isArray(details.maison) ? details.maison : [];
+      if (JSON.stringify(etat.maison) === JSON.stringify(lireMaison())) return;
     }
+    precocher();
   }
 
   // ---------- Règles de plats.json ----------
@@ -170,7 +186,10 @@
 
   function choisir(id) {
     const demain = dateLocale(1);
-    if (id !== etat.platId || etat.date !== demain) etat = neuf(id, demain, etat.personnes);
+    if (id !== etat.platId || etat.date !== demain) {
+      etat = neuf(id, demain, etat.personnes);
+      precocher();
+    }
     enregistrer();
     aller('ingredients');
   }
@@ -190,7 +209,7 @@
         ...choixPossibles(l).map((c, i) => caseACocher('deja', cleDeja(l, c), i ? `ou ${nom(c.id)}` : nom(c.id), quantite(c), i ? 'd-remplacant' : ''))))),
       el('p', { class: 'd-aide' }, `Supposés déjà chez toi : ${donnees.placard_de_base.map((id) => nom(id).toLowerCase()).join(', ')}.`),
       p.optionnels.length > 0 && el('h3', {}, 'Facultatif : coche ce que tu veux acheter'),
-      p.optionnels.length > 0 && el('div', { class: 'd-liste' }, ...p.optionnels.map((id) => caseACocher('extras', id, nom(id)))),
+      p.optionnels.length > 0 && el('div', { class: 'd-liste' }, ...p.optionnels.map((id) => caseACocher('extras', id, nom(id), etat.maison.includes(id) ? 'à la maison' : ''))),
     ];
   }
 
@@ -293,7 +312,8 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
       const choix = lire(CLE_PLAT);
-      if (choix && (choix.platId !== etat.platId || choix.date !== etat.date || choix.date < dateLocale(0))) restaurer();
+      const change = choix && (choix.platId !== etat.platId || choix.date !== etat.date || choix.date < dateLocale(0));
+      if (change || (choix && JSON.stringify(lireMaison()) !== JSON.stringify(etat.maison))) restaurer();
       afficher();
     });
     afficher();
