@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --fond: light-dark(#ffffff, #1d1311);
+  --texte: light-dark(#2a1512, #fbeeea);
+  --discret: light-dark(#6d5450, #cbb0aa);
+  --trait: light-dark(#ecdcd8, #47302b);
+  --rouge: light-dark(#c8321f, #a82817);
+  --lien: light-dark(#b32817, #ff9c8a);
+  --safran: #ffc233;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.5 Fredoka, system-ui, sans-serif;
+}
+
+.contenu {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-weight: 600; line-height: 1.1; overflow-wrap: break-word; }
+h2 { font-size: 26px; }
+
+:focus-visible { outline: 3px solid var(--safran); outline-offset: 2px; }
+h1:focus { outline: none; }
+
+/* En-tête : le repas de demain */
+.entete { background: var(--rouge); color: #fff; padding: 16px 0 28px; }
+.marque { font-size: 20px; font-weight: 600; }
+.entete-grille { display: grid; gap: 20px; align-items: center; margin-top: 20px; }
+.entete h1 { font-size: clamp(34px, 9vw, 52px); margin: 4px 0 10px; }
+.entete h2 { font-size: 18px; margin-top: 16px; }
+.entete ul { padding-left: 20px; margin-top: 6px; }
+.entete .bouton { margin-top: 18px; }
+.tajine { display: block; width: min(100%, 290px); margin: 0 auto; }
+
+@media (min-width: 640px) {
+  .entete-grille { grid-template-columns: 1.2fr 1fr; }
+  .tajine { width: 100%; }
+}
+
+.bouton {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--rouge);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bouton.clair { background: #fff; color: #a82817; }
+.bouton[aria-pressed="true"] { background: var(--safran); color: #2a1512; }
+
+/* Liste des plats */
+main.contenu { padding-block: 28px 48px; }
+.infos, #plats-message { color: var(--discret); }
+#plats-message { margin-top: 14px; }
+
+.filtres { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 16px; }
+.filtres input, .filtres select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--discret);
+  border-radius: 10px;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+}
+.filtres :focus-visible { outline-color: var(--lien); }
+
+.plats {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  column-gap: 32px;
+}
+.plats > li { padding: 18px 0; border-bottom: 1px solid var(--trait); }
+.plats h3 { font-size: 21px; }
+.infos { margin: 4px 0; }
+
+summary {
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--lien);
+  font-weight: 500;
+  cursor: pointer;
+}
+.ingredients { list-style: none; padding: 0; margin-bottom: 10px; }
+.ingredients li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.ingredients span:last-child { flex: none; }
+.ingredients small { display: block; font-size: 14px; color: var(--discret); }
+.options { margin-bottom: 14px; }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Makla Time</title>
+  <meta name="description" content="Choisir le repas de demain parmi ses plats favoris et voir les ingrédients nécessaires.">
+  <meta name="theme-color" content="#c8321f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8321f'/%3E%3Cpath d='M16 6 25 21H7z' fill='%23ffc233'/%3E%3Crect x='5' y='22' width='22' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="contenu">
+      <p class="marque">Makla Time</p>
+      <div class="entete-grille">
+        <div id="demain" aria-live="polite">
+          <p id="demain-date"></p>
+          <h1 id="demain-titre" tabindex="-1">On mange quoi demain ?</h1>
+          <p id="demain-detail">Choisis un de tes plats favoris ci-dessous.</p>
+          <div id="demain-veille" hidden>
+            <h2>À préparer ce soir</h2>
+            <ul id="demain-taches"></ul>
+          </div>
+          <button id="demain-changer" class="bouton clair" type="button" hidden>Annuler ce choix</button>
+        </div>
+        <svg class="tajine" viewBox="0 0 320 250" aria-hidden="true">
+          <defs>
+            <clipPath id="cone"><path d="M147 52C138 112 108 158 58 184H262C212 158 182 112 173 52Z"/></clipPath>
+            <clipPath id="plat"><path d="M32 192H288C280 222 252 236 222 236H98C68 236 40 222 32 192Z"/></clipPath>
+          </defs>
+          <ellipse cx="172" cy="236" rx="134" ry="11" fill="#8f1f12"/>
+          <g clip-path="url(#cone)">
+            <rect x="50" y="40" width="220" height="150" fill="#ffc233"/>
+            <path d="M168 40C176 110 196 154 226 190H290V40Z" fill="#ee9b1c"/>
+            <path d="M40 158Q160 184 280 158" fill="none" stroke="#fff" stroke-width="9"/>
+            <path d="M100 118Q160 134 220 118" fill="none" stroke="#1f6f78" stroke-width="7"/>
+          </g>
+          <circle cx="160" cy="42" r="17" fill="#ffc233"/>
+          <path d="M165 26A17 17 0 0 1 165 58Q173 42 165 26Z" fill="#ee9b1c"/>
+          <g clip-path="url(#plat)">
+            <rect x="30" y="190" width="260" height="50" fill="#1f6f78"/>
+            <path d="M206 190H290V240H190Z" fill="#165159"/>
+          </g>
+          <rect x="24" y="182" width="272" height="14" rx="7" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenu">
+    <h2 id="plats-titre">Mes plats favoris</h2>
+    <div id="filtres" class="filtres" hidden>
+      <label>Chercher un plat
+        <input id="recherche" type="search" autocomplete="off">
+      </label>
+      <label>Catégorie
+        <select id="categorie"><option value="">Toutes</option></select>
+      </label>
+    </div>
+    <p id="plats-message" role="status">Chargement des plats…</p>
+    <ul id="plats" class="plats" aria-labelledby="plats-titre"></ul>
+    <noscript>Active JavaScript pour utiliser l'app.</noscript>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
