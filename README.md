@@ -5,6 +5,7 @@ Une app web en français, pensée pour le téléphone, pour préparer la nourrit
 ## Ce que fait l'app
 
 - Afficher les plats favoris avec leurs ingrédients et les remplacements possibles.
+- Choisir une viande, cocher ce qu'on a à la maison et voir les plats réalisables, puis ceux auxquels il manque un ou deux ingrédients.
 - Chercher un plat par son nom ou sa catégorie.
 - Choisir le plat de demain et le retrouver en haut de l'accueil.
 - Rappeler ce qu'il faut préparer la veille, quand le plat l'indique.
@@ -27,6 +28,7 @@ Puis ouvrir <http://localhost:8000>. Ouvrir `index.html` par un double-clic ne s
 | `index.html` | Page d'accueil |
 | `styles.css` | Styles |
 | `app.js` | Affichage des plats et choix du lendemain |
+| `trouver.js` | Accueil : plats réalisables avec ce qu'on a |
 | `demain.html`, `demain.css`, `demain.js` | Écran « Demain » : ingrédients, courses et préparation de la veille |
 | `plats.json` | Liste des plats et des ingrédients |
 

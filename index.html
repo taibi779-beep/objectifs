@@ -20,7 +20,7 @@
         <div id="demain" aria-live="polite">
           <p id="demain-date"></p>
           <h1 id="demain-titre" tabindex="-1">On mange quoi demain ?</h1>
-          <p id="demain-detail">Choisis un de tes plats favoris ci-dessous.</p>
+          <p id="demain-detail">Dis-moi ce que tu as, je te propose des plats.</p>
           <div id="demain-veille" hidden>
             <h2>À préparer ce soir</h2>
             <ul id="demain-taches"></ul>
@@ -53,7 +53,30 @@
   </header>
 
   <main class="contenu">
-    <h2 id="plats-titre">Mes plats favoris</h2>
+    <section id="trouver" aria-labelledby="trouver-titre" hidden>
+      <h2 id="trouver-titre">Qu'est-ce que tu as ?</h2>
+      <div id="viandes"></div>
+      <div id="maison" hidden>
+        <div class="maison-tete">
+          <h3>Coche ce que tu as à la maison</h3>
+          <button id="tout-decocher" class="lien" type="button">Tout décocher</button>
+        </div>
+        <p id="maison-placard" class="infos"></p>
+        <div id="maison-ingredients"></div>
+        <div class="barre"><button id="voir-plats" class="bouton" type="button" aria-live="polite"></button></div>
+        <div id="propositions">
+          <h3 id="propositions-titre" tabindex="-1">Tu peux faire</h3>
+          <p id="faisables-vide" class="infos"></p>
+          <ul id="faisables" class="plats"></ul>
+          <div id="presque-bloc">
+            <h3>Il te manque un ou deux ingrédients</h3>
+            <ul id="presque" class="plats"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 id="plats-titre">Tous mes plats favoris</h2>
     <div id="filtres" class="filtres" hidden>
       <label>Chercher un plat
         <input id="recherche" type="search" autocomplete="off">
@@ -67,6 +90,7 @@
     <noscript>Active JavaScript pour utiliser l'app.</noscript>
   </main>
 
+  <script src="trouver.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

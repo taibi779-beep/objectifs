@@ -13,7 +13,7 @@ const CATEGORIES = {
 };
 
 // Contenu de plats.json, vide tant qu'il n'est pas chargé.
-let donnees = { portions_base: 2, unites: {}, ingredients: {}, plats: [] };
+let donnees = { portions_base: 2, unites: {}, placard_de_base: [], ingredients: {}, plats: [] };
 // Copie en mémoire : le choix reste utilisable si le stockage est bloqué.
 let choix = lireChoix();
 
@@ -36,8 +36,8 @@ function lireChoix() {
   }
 }
 
-function enregistrerChoix(platId) {
-  choix = platId ? { platId, date: formatCle(dateDemain()) } : null;
+function enregistrerChoix(plat) {
+  choix = plat ? { platId: plat.id, date: formatCle(dateDemain()) } : null;
   try {
     if (choix) localStorage.setItem(CLE_DEMAIN, JSON.stringify(choix));
     else localStorage.removeItem(CLE_DEMAIN);
@@ -87,7 +87,7 @@ function formatInfos(plat) {
 
 // Minuscules et sans accents, pour que « puree » trouve « purée ».
 function normaliser(texte) {
-  return texte.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  return texte.normalize("NFD").replace(/\p{M}/gu, "").replace(/œ/gi, "oe").toLowerCase().trim();
 }
 
 function afficherDemain() {
@@ -100,11 +100,23 @@ function afficherDemain() {
   $("demain-titre").textContent = plat ? plat.nom : "On mange quoi demain ?";
   $("demain-detail").textContent = plat
     ? formatInfos(plat)
-    : "Choisis un de tes plats favoris ci-dessous.";
+    : "Dis-moi ce que tu as, je te propose des plats.";
   $("demain-veille").hidden = taches.length === 0;
   $("demain-taches").replaceChildren(...taches.map((t) => element("li", t)));
   $("demain-courses").hidden = !plat;
   $("demain-changer").hidden = !plat;
+}
+
+function boutonChoisir(plat) {
+  const bouton = element("button", undefined, "bouton");
+  bouton.type = "button";
+  bouton.dataset.platId = plat.id;
+  bouton.addEventListener("click", () => {
+    enregistrerChoix(plat);
+    $("demain-titre").focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  });
+  return bouton;
 }
 
 function creerPlat(plat) {
@@ -132,15 +144,7 @@ function creerPlat(plat) {
   }
   li.append(details);
 
-  const bouton = element("button", undefined, "bouton");
-  bouton.type = "button";
-  bouton.dataset.platId = plat.id;
-  bouton.addEventListener("click", () => {
-    enregistrerChoix(plat.id);
-    $("demain-titre").focus({ preventScroll: true });
-    scrollTo({ top: 0 });
-  });
-  li.append(bouton);
+  li.append(boutonChoisir(plat));
   return li;
 }
 
@@ -180,6 +184,7 @@ async function demarrer() {
     $("categorie").append(...categories.map((c) => new Option(nomCategorie(c), c)));
     $("filtres").hidden = false;
     filtrer();
+    demarrerTrouver();
     afficher();
   } catch (erreur) {
     console.error(erreur);
